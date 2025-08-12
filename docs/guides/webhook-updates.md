@@ -81,13 +81,13 @@ If you're having any trouble setting up webhooks, please check out this [amazing
 
 ### Getting Webhook Update
 
-Once you set the webhook, You can then use the below function to retrieve the updates that are sent to your Webhook URL. The function returns an array of `Update` objects.
+Once you set the webhook, you can then use the below function to retrieve an update that is sent to your Webhook URL. The function returns a Update object.
 
 <CodeTabs>
 <>
 
 ```php
-$updates = $telegram->getWebhookUpdate();
+$update = $telegram->getWebhookUpdate();
 ```
 
 </>
@@ -96,11 +96,11 @@ $updates = $telegram->getWebhookUpdate();
 
 ```php
 // Put this inside the POST route /<token>/webhook or POST Controller
-$updates = Telegram::getWebhookUpdate();
+$update = Telegram::getWebhookUpdate();
 
 // Example of POST Route:
 Route::post('/<token>/webhook', function () {
-    $updates = Telegram::getWebhookUpdate();
+    $update = Telegram::getWebhookUpdate();
 
     return 'ok';
 });
